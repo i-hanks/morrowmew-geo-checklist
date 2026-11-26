@@ -1,6 +1,8 @@
 MorrowMew GEO 检查清单
 一套面向独立站、DTC 品牌与内容站点的 GEO（Generative Engine Optimization，生成式引擎优化） 自查清单。 目标只有一个：让你的页面能被 AI 搜索抓取、能被正确理解、能被优先引用
 
+官网（GitHub Pages）：https://i-hanks.github.io/morrowmew-geo-checklist/
+
 这是什么
 传统 SEO 争的是「排名第几位」，GEO 争的是「AI 的回答里有没有你」。
 当用户不再点开十个蓝色链接，而是直接问 ChatGPT、Perplexity、Gemini、豆包、Kimi 或 Google AI Overviews，流量的入口就从「搜索结果页」变成了「一句生成出来的答案」。答案里通常只引用 2–7 个来源——没被引用的站点，等于不存在。
