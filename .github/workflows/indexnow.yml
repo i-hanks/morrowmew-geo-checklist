@@ -1,0 +1,131 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build URL list
+        id: urls
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://i-hanks.github.io/morrowmew-geo-checklist"
+
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            mapfile -t files < <(find . -maxdepth 1 -type f -name '*.html' -printf '%f\n' | sort)
+          else
+            BEFORE="${{ github.event.before }}"
+            if [[ -z "$BEFORE" || "$BEFORE" =~ ^0+$ ]]; then
+              mapfile -t files < <(find . -maxdepth 1 -type f -name '*.html' -printf '%f\n' | sort)
+            else
+              mapfile -t files < <(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- '*.html' | sed 's#^\./##' | sort)
+            fi
+          fi
+
+          urls=()
+          for file in "${files[@]}"; do
+            [[ "$file" == */* ]] && continue
+            if [[ "$file" == "index.html" ]]; then
+              urls+=("${BASE}/")
+            else
+              urls+=("${BASE}/${file}")
+            fi
+          done
+
+          if [[ ${#urls[@]} -eq 0 ]]; then
+            echo "No HTML pages to submit."
+            echo "count=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          printf '%s\n' "${urls[@]}" > changed-urls.txt
+          echo "count=${#urls[@]}" >> "$GITHUB_OUTPUT"
+          echo "Pages to submit:"
+          printf '  %s\n' "${urls[@]}"
+
+      - name: Wait for GitHub Pages
+        if: steps.urls.outputs.count != '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r url; do
+            ready=0
+            for attempt in {1..18}; do
+              code="$(curl -L -s -o /dev/null -w '%{http_code}' --max-time 15 "$url" || true)"
+              if [[ "$code" == "200" ]]; then
+                ready=1
+                break
+              fi
+              sleep 10
+            done
+            if [[ "$ready" != "1" ]]; then
+              echo "::warning::Page did not return 200 after waiting: $url"
+            fi
+          done < changed-urls.txt
+
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY_FILE="$(find . -regextype posix-extended -maxdepth 1 -type f -regex '\./[a-f0-9]{32}\.txt' -printf '%f\n' | head -n 1)"
+          if [[ -z "$KEY_FILE" ]]; then
+            echo "::error::IndexNow key file not found"
+            exit 1
+          fi
+
+          KEY="${KEY_FILE%.txt}"
+          HOST="i-hanks.github.io"
+          KEY_LOCATION="https://${HOST}/morrowmew-geo-checklist/${KEY_FILE}"
+
+          ready=0
+          for attempt in {1..18}; do
+            code="$(curl -L -s -o /dev/null -w '%{http_code}' --max-time 15 "$KEY_LOCATION" || true)"
+            if [[ "$code" == "200" ]]; then
+              ready=1
+              break
+            fi
+            sleep 10
+          done
+          if [[ "$ready" != "1" ]]; then
+            echo "::error::IndexNow key file is not publicly reachable: $KEY_LOCATION"
+            exit 1
+          fi
+
+          payload="$(jq -n \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyLocation "$KEY_LOCATION" \
+            --rawfile urlList changed-urls.txt \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: ($urlList | split("\n") | map(select(length > 0)))}')"
+
+          response="$(curl -sS -w $'\n%{http_code}' \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json' \
+            --data "$payload")"
+          body="${response%$'\n'*}"
+          status="${response##*$'\n'}"
+          echo "IndexNow response: HTTP ${status}"
+          if [[ -n "$body" ]]; then
+            echo "$body"
+          fi
+          [[ "$status" == "200" || "$status" == "202" ]]
