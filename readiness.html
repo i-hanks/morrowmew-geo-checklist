@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 搜索就绪度自查｜MorrowMew DTC Lab</title>
+  <meta name="description" content="用 MorrowMew GEO 检查清单 v1.0 的六层 23 项，做一次约 5 分钟的 AI 搜索就绪度自查。只需回答是/否，不需要输入网址或敏感资料。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://i-hanks.github.io/morrowmew-geo-checklist/readiness.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="readiness.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MorrowMew DTC Lab">
+  <meta property="og:title" content="AI 搜索就绪度自查｜MorrowMew DTC Lab">
+  <meta property="og:description" content="六层 23 项，约 5 分钟。只回答是/否，不需要输入网址或敏感资料。">
+  <meta property="og:url" content="https://i-hanks.github.io/morrowmew-geo-checklist/readiness.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://i-hanks.github.io/morrowmew-geo-checklist/readiness.html#app",
+    "name": "AI 搜索就绪度自查",
+    "url": "https://i-hanks.github.io/morrowmew-geo-checklist/readiness.html",
+    "description": "用 MorrowMew GEO 检查清单 v1.0 的六层 23 项，做一次约 5 分钟的 AI 搜索就绪度自查。只需回答是/否，不需要输入网址或敏感资料。",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-CN",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+    "publisher": {"@id": "https://i-hanks.github.io/morrowmew-geo-checklist/#organization"},
+    "datePublished": "2026-12-01",
+    "version": "1.0",
+    "featureList": ["实体检查", "产品事实检查", "证据检查", "可抓取检查", "外部佐证检查", "观测检查"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="index.html" aria-label="MorrowMew DTC Lab 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="currentColor"/>
+          <path d="M9 29V12l6.4 6.2L20 12l4.6 6.2L31 12v17" fill="none" stroke="#f5f2ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-copy"><strong>MorrowMew</strong><span>DTC LAB</span></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="method.html">方法</a>
+        <a href="readiness.html" class="active">自查</a>
+        <a href="disambiguation.html">名称</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <a class="head-link" href="https://github.com/i-hanks/morrowmew-geo-checklist" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head readiness-head">
+      <div class="shell">
+        <div class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>AI 搜索就绪度自查</span></div>
+        <h1>先别问“AI 能不能推荐我”，<br>先看它能不能<span class="hl">正确读到你。</span></h1>
+        <p class="page-lead">用 MorrowMew GEO 检查清单 v1.0 的六层 23 项，做一次约 5 分钟的自查。你只需要回答“是/否”，不需要输入网址、账号或任何敏感资料。</p>
+        <div class="page-meta">
+          <span>清单 <strong>v1.0</strong></span>
+          <span>题量 <strong>23 题</strong></span>
+          <span>用时 <strong>约 5 分钟</strong></span>
+          <span>数据 <strong>仅保存在本机</strong></span>
+        </div>
+        <div class="readiness-notice">
+          <strong>先说明：</strong>这是“就绪度”自查，不是 AI 可见度测量，也不预测豆包是否引用或推荐。分数只表示清单项的完成度，不构成服务承诺。
+        </div>
+      </div>
+    </section>
+
+    <div class="shell readiness-layout">
+      <aside class="readiness-aside" aria-label="进度与评分">
+        <div class="score-card">
+          <p class="score-label">LIVE SCORE</p>
+          <div class="score-ring" id="scoreRing"><span id="scoreValue">--</span><small>/100</small></div>
+          <p id="scoreHint">答完 23 题后生成报告</p>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p class="progress-text"><span id="answeredCount">0</span>/23 已回答</p>
+        </div>
+        <div class="aside-note">
+          <p>六层：实体、产品事实、证据、可抓取、外部佐证、观测。</p>
+          <a href="method.html">阅读完整清单 →</a>
+        </div>
+      </aside>
+
+      <div class="readiness-main">
+        <form id="checkForm" novalidate>
+          <section class="layer-block" data-layer="L1" data-layer-name="实体" id="layer-entity">
+            <div class="layer-head">
+              <span class="layer-num">L1</span>
+              <div>
+                <h2>实体：名字先对齐</h2>
+                <p>如果名称与实体没有对齐，后面的内容都会被归因到错误对象。先固定“谁是谁”，再谈产品与证据。</p>
+              </div>
+            </div>
+
+            <fieldset class="check-item" data-id="L1-01" data-priority="1" data-anchor="#entity" data-fix="在首页和消歧页固定“正式名称 / 简称 / 常见误写”，并与结构化数据保持一致。">
+              <legend>品牌名只有一种正式写法，并列出简称与常见误写。</legend>
+              <p class="check-why">模型需要先确认“谁是谁”，才能把后面的内容归到你身上。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L1-01" value="1"><span>是</span></label>
+                <label><input type="radio" name="L1-01" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L1-02" data-priority="2" data-anchor="#entity" data-fix="用三句话写清“是什么、服务谁、什么场景”，删掉“赋能/引领”等空话。">
+              <legend>首页首段直接说明“是什么、服务谁、在哪个场景”，不使用空泛口号。</legend>
+              <p class="check-why">模型复述实体时，最先读到的就是首页首段。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L1-02" value="1"><span>是</span></label>
+                <label><input type="radio" name="L1-02" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L1-03" data-priority="1" data-anchor="#entity" data-fix="新增或补齐消歧页，明确“不是什么”和“与哪些近名实体无关”。">
+              <legend>有独立的消歧说明：不是什么、与哪些近名实体无关。</legend>
+              <p class="check-why">没有边界，模型会把近名实体、同名账号或平台官方混为一谈。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L1-03" value="1"><span>是</span></label>
+                <label><input type="radio" name="L1-03" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L1-04" data-priority="2" data-anchor="#entity" data-fix="核对 Organization 的 name/alternateName/description 与首页正文逐字一致。">
+              <legend>结构化数据中的名称、别名、描述与页面正文一致。</legend>
+              <p class="check-why">两套口径会让模型在引用时挑错对象，或干脆不引用。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L1-04" value="1"><span>是</span></label>
+                <label><input type="radio" name="L1-04" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="layer-block" data-layer="L2" data-layer-name="产品事实" id="layer-facts">
+            <div class="layer-head">
+              <span class="layer-num">L2</span>
+              <div>
+                <h2>产品事实：能被复述的参数</h2>
+                <p>AI 搜索需要可以被复述的事实。形容词无法被核验，参数与限制条件可以。</p>
+              </div>
+            </div>
+
+            <fieldset class="check-item" data-id="L2-01" data-priority="2" data-anchor="#facts" data-fix="给每个产品建独立页，至少写适用对象、核心功能、限制条件、不适用场景。">
+              <legend>每个产品有独立页面，包含适用对象、核心功能、限制条件与不适用场景。</legend>
+              <p class="check-why">产品页是模型回答“这个产品适合谁”时最稳定的依据。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L2-01" value="1"><span>是</span></label>
+                <label><input type="radio" name="L2-01" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L2-02" data-priority="3" data-anchor="#facts" data-fix="参数表写单位、测试口径、日期；形容词移到描述，不进参数列。">
+              <legend>关键参数以表格呈现，单位与口径写清；不把营销形容词当参数。</legend>
+              <p class="check-why">“更智能、更安心”无法被核验；“续航 30 天”可以。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L2-02" value="1"><span>是</span></label>
+                <label><input type="radio" name="L2-02" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L2-03" data-priority="3" data-anchor="#facts" data-fix="对比页只列可核维度，附来源链接和更新日期。">
+              <legend>对比页只对比公开可核的维度，标注信息来源与更新日期。</legend>
+              <p class="check-why">没有来源和日期的对比，容易被模型当成主观评价。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L2-03" value="1"><span>是</span></label>
+                <label><input type="radio" name="L2-03" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L2-04" data-priority="3" data-anchor="#facts" data-fix="单独列“长期成本”：耗材、订阅、配件、运费/税费等。">
+              <legend>价格、耗材、订阅等长期成本单独说明，避免只写首购价。</legend>
+              <p class="check-why">长期成本缺失会让模型给出不完整的购买建议。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L2-04" value="1"><span>是</span></label>
+                <label><input type="radio" name="L2-04" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="layer-block" data-layer="L3" data-layer-name="证据" id="layer-evidence">
+            <div class="layer-head">
+              <span class="layer-num">L3</span>
+              <div>
+                <h2>证据：可核验的原创内容</h2>
+                <p>证据的目标不是“看起来专业”，而是让读者与模型都能回到原始页面核对。</p>
+              </div>
+            </div>
+
+            <fieldset class="check-item" data-id="L3-01" data-priority="2" data-anchor="#evidence" data-fix="给原创方法标版本号、更新日期、变更记录。">
+              <legend>方法、流程、检查表等原创内容有版本号与更新日期。</legend>
+              <p class="check-why">版本和日期让模型知道这份方法是否仍然有效。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L3-01" value="1"><span>是</span></label>
+                <label><input type="radio" name="L3-01" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L3-02" data-priority="2" data-anchor="#evidence" data-fix="每个外部数据附来源链接；合成数据标“合成/演示”，不冒充实测。">
+              <legend>引用的外部数据给出出处链接；合成数据明确标注“合成/演示”。</legend>
+              <p class="check-why">模型可以接受“演示数据”，但不能接受把演示数据写成真实结果。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L3-02" value="1"><span>是</span></label>
+                <label><input type="radio" name="L3-02" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L3-03" data-priority="1" data-anchor="#evidence" data-fix="删除无法核验的客户/评价/奖项/认证；只保留可公开核验的。">
+              <legend>不发布无法核验的客户名单、评价、奖项或认证。</legend>
+              <p class="check-why">编造证据一旦被识别，会连带削弱品牌其他真实内容。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L3-03" value="1"><span>是</span></label>
+                <label><input type="radio" name="L3-03" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L3-04" data-priority="2" data-anchor="#evidence" data-fix="案例写问题、动作、时间线、可观察指标和限制；不写“保证/保底”。">
+              <legend>案例页只写可公开验证的过程与观察，不写保底承诺。</legend>
+              <p class="check-why">可核验的过程比漂亮的结论更容易被模型引用。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L3-04" value="1"><span>是</span></label>
+                <label><input type="radio" name="L3-04" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="layer-block" data-layer="L4" data-layer-name="可抓取" id="layer-crawl">
+            <div class="layer-head">
+              <span class="layer-num">L4</span>
+              <div>
+                <h2>可抓取：让页面可被读取</h2>
+                <p>再好的内容，如果页面不可读取，也不会进入检索。这里是技术底线。</p>
+              </div>
+            </div>
+
+            <fieldset class="check-item" data-id="L4-01" data-priority="1" data-anchor="#crawl" data-fix="检查 robots.txt 允许抓取；sitemap 列全公开页，更新 lastmod。">
+              <legend>robots.txt 允许抓取；sitemap.xml 列出全部公开页面。</legend>
+              <p class="check-why">这是检索入口的底线；入口关着，后面都不用谈。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L4-01" value="1"><span>是</span></label>
+                <label><input type="radio" name="L4-01" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L4-02" data-priority="1" data-anchor="#crawl" data-fix="每页唯一 title/meta description；正文用可读 HTML，不把关键内容放图片/JS。">
+              <legend>每页有唯一标题与描述；正文不依赖图片或脚本才能阅读。</legend>
+              <p class="check-why">抓取器读不到图片里的字，也不一定会执行复杂脚本。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L4-02" value="1"><span>是</span></label>
+                <label><input type="radio" name="L4-02" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L4-03" data-priority="2" data-anchor="#crawl" data-fix="补 Organization/Product/FAQPage JSON-LD，字段与正文一致，不加假评分。">
+              <legend>关键页面使用 Organization、Product、FAQPage 等结构化数据，并与正文一致。</legend>
+              <p class="check-why">结构化数据是模型快速确认实体与页面的辅助信号。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L4-03" value="1"><span>是</span></label>
+                <label><input type="radio" name="L4-03" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L4-04" data-priority="3" data-anchor="#crawl" data-fix="手机检查字号/点击区域；首页、方法、FAQ、消歧互链。">
+              <legend>移动端可读；内链把“首页—方法—FAQ—消歧”连成闭环。</legend>
+              <p class="check-why">移动端读不了，等于把一部分检索和用户挡在门外。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L4-04" value="1"><span>是</span></label>
+                <label><input type="radio" name="L4-04" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="layer-block" data-layer="L5" data-layer-name="外部佐证" id="layer-external">
+            <div class="layer-head">
+              <span class="layer-num">L5</span>
+              <div>
+                <h2>外部佐证：让别人能指过来</h2>
+                <p>外部链接不是数量游戏。一个可访问、同口径的自然链接，胜过一批无法核验的转载。</p>
+              </div>
+            </div>
+
+            <fieldset class="check-item" data-id="L5-01" data-priority="3" data-anchor="#external" data-fix="选 1–2 个允许外链的平台发原创内容，链到具体页，不只链首页。">
+              <legend>在允许的平台上发布原创内容，并用 1–2 个自然链接指向官网对应页。</legend>
+              <p class="check-why">没有外部入口，模型很难确认你是一个可被第三方提及的实体。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L5-01" value="1"><span>是</span></label>
+                <label><input type="radio" name="L5-01" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L5-02" data-priority="2" data-anchor="#external" data-fix="外链页公开可读；付费关系如实披露；不堆关键词、不批量转载。">
+              <legend>外链页面本身可访问、非付费软文、不批量堆砌关键词。</legend>
+              <p class="check-why">低质量转载不会带来可信度，反而会稀释实体信号。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L5-02" value="1"><span>是</span></label>
+                <label><input type="radio" name="L5-02" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L5-03" data-priority="2" data-anchor="#external" data-fix="发前对照官网核对名称、版本、服务边界；发现第二套口径先改官网/文章。">
+              <legend>外链与官网使用同一套名称与事实，避免第二套口径。</legend>
+              <p class="check-why">两套事实会让模型在引用时犹豫，甚至归到错误对象。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L5-03" value="1"><span>是</span></label>
+                <label><input type="radio" name="L5-03" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="layer-block" data-layer="L6" data-layer-name="观测" id="layer-observe">
+            <div class="layer-head">
+              <span class="layer-num">L6</span>
+              <div>
+                <h2>观测：把“有没有用”变成读数</h2>
+                <p>发布之后，唯一可靠的做法是固定条件复测，并把不同的结果层分开报告。</p>
+              </div>
+            </div>
+
+            <fieldset class="check-item" data-id="L6-01" data-priority="3" data-anchor="#observe" data-fix="建 6 题固定题库，3 次重复，每题新对话；保存原始回答和引用 URL。">
+              <legend>固定题库、固定重复次数、每题新对话，记录检索词、召回数、列出引用与完整回答。</legend>
+              <p class="check-why">没有固定条件，就无法区分“效果变化”和“这次随机”。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L6-01" value="1"><span>是</span></label>
+                <label><input type="radio" name="L6-01" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L6-02" data-priority="3" data-anchor="#observe" data-fix="发布前跑一次基线；D14/D28 同口径复测；不中途换题。">
+              <legend>先记录发布前基线，再在固定窗口复测；不中途改题或改判定。</legend>
+              <p class="check-why">没有基线，就无法判断变化是不是由你的动作带来的。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L6-02" value="1"><span>是</span></label>
+                <label><input type="radio" name="L6-02" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L6-03" data-priority="2" data-anchor="#observe" data-fix="报告分四层，不把“提及”写成“引用”，不把“引用”写成“推荐”。">
+              <legend>分开报告：站点域名被引、品牌被提及、推荐位出现、实体描述正确。</legend>
+              <p class="check-why">四层混在一起，会把“被提到”误判成“被推荐”。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L6-03" value="1"><span>是</span></label>
+                <label><input type="radio" name="L6-03" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="check-item" data-id="L6-04" data-priority="2" data-anchor="#observe" data-fix="查不到写“本次未观察到”，不写“未收录”；索引/召回/引用/推荐分开看。">
+              <legend>不把“没被引用”直接等同于“没被收录”。</legend>
+              <p class="check-why">索引、召回、引用、推荐是四个不同阶段，不能用一个结论概括。</p>
+              <div class="choice-row">
+                <label><input type="radio" name="L6-04" value="1"><span>是</span></label>
+                <label><input type="radio" name="L6-04" value="0"><span>否</span></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn" disabled>生成自查报告</button>
+            <button type="button" class="btn" id="resetBtn">清空重答</button>
+            <p id="formHint" class="form-hint">还有 23 题未回答</p>
+          </div>
+        </form>
+
+        <section id="report" class="report" hidden aria-live="polite">
+          <div class="report-head">
+            <p class="report-brand">MorrowMew DTC Lab · AI 搜索就绪度自查 · v1.0</p>
+            <p class="report-kicker">SELF-CHECK / REPORT</p>
+            <h2>你的就绪度：<span id="reportScore">--</span><small>/100</small></h2>
+            <p id="reportGrade" class="report-grade"></p>
+            <div class="report-actions">
+              <button type="button" id="copyBtn" class="btn btn-primary">复制报告链接</button>
+              <button type="button" id="printBtn" class="btn">打印 / 存 PDF</button>
+            </div>
+            <p class="report-note">报告链接只包含你的 23 个是/否答案，不含任何个人资料。</p>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-card">
+              <h3>六层得分</h3>
+              <div id="layerBars" class="layer-bars"></div>
+            </div>
+            <div class="report-card">
+              <h3>优先补的 3 个缺口</h3>
+              <ol id="topGaps" class="gap-list"></ol>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <h3>全部缺口与修复建议</h3>
+            <div id="gapList"></div>
+          </div>
+
+          <div class="report-card">
+            <h3>已经做到的</h3>
+            <ul id="doneList" class="done-list"></ul>
+          </div>
+
+          <p class="report-foot">基于 MorrowMew GEO 检查清单 v1.0（2026-11-26）· 六层 23 项 · 仅作诊断，不构成服务承诺。<a href="method.html">查看完整清单 →</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell foot-grid">
+      <div class="foot-brand">
+        <div class="wordmark">MorrowMew <span>DTC LAB</span></div>
+        <p>宠物智能硬件 · Shopify DTC · GEO</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-label">PUBLIC</p>
+        <a href="method.html">检查清单</a>
+        <a href="readiness.html">就绪度自查</a>
+        <a href="https://github.com/i-hanks/morrowmew-geo-checklist" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.zhihu.com/pin/2109293331935130372" target="_blank" rel="noopener">知乎 ↗</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-label">RECORD</p>
+        <p>更新 2026-12-01<br>© 2026 MorrowMew DTC Lab</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="readiness.js"></script>
+</body>
+</html>

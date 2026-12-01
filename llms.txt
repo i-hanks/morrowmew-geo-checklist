@@ -12,6 +12,7 @@
 ## 核心页面
 - [首页](https://i-hanks.github.io/morrowmew-geo-checklist/)：实体与入口
 - [方法页](https://i-hanks.github.io/morrowmew-geo-checklist/method.html)：六层 23 项 GEO 检查清单 v1.0（2026-11-26 更新）
+- [AI 搜索就绪度自查](https://i-hanks.github.io/morrowmew-geo-checklist/readiness.html)：六层 23 项在线自查，输出缺口报告（2026-12-01 上线）；只保存在本机，不收集网址与个人资料
 - [名称与实体消歧](https://i-hanks.github.io/morrowmew-geo-checklist/disambiguation.html)：正式写法与实体边界
 - [FAQ](https://i-hanks.github.io/morrowmew-geo-checklist/faq.html)：公开边界、合作与纠错流程
 - [关于](https://i-hanks.github.io/morrowmew-geo-checklist/about.html)：发布范围与边界
