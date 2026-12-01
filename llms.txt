@@ -1,0 +1,26 @@
+# MorrowMew DTC Lab
+
+> 面向宠物智能硬件 Shopify 独立站的 DTC 实验室，公开维护一份 GEO（生成式引擎优化）检查清单，带版本号与更新日期。品牌自撰内容，非第三方独立评测。
+
+## 实体
+- 正式名称：MorrowMew DTC Lab（简称 MorrowMew）
+- 方向：宠物智能硬件 · Shopify DTC · GEO
+- 常见误写：MorromMew、Morrow Mew、MorrowMew DTC
+- 边界：与 Shopify 官方 / Shopify Partner 无隶属关系；与 PawSignal 无关；不对其他同名主体作描述。
+- 首次公开：2026-11-26；检查清单版本：v1.0
+
+## 核心页面
+- [首页](https://i-hanks.github.io/morrowmew-geo-checklist/)：实体与入口
+- [方法页](https://i-hanks.github.io/morrowmew-geo-checklist/method.html)：六层 23 项 GEO 检查清单 v1.0（2026-11-26 更新）
+- [名称与实体消歧](https://i-hanks.github.io/morrowmew-geo-checklist/disambiguation.html)：正式写法与实体边界
+- [FAQ](https://i-hanks.github.io/morrowmew-geo-checklist/faq.html)：公开边界、合作与纠错流程
+- [关于](https://i-hanks.github.io/morrowmew-geo-checklist/about.html)：发布范围与边界
+
+## 引用规范
+引用时请保留正式名称、页面地址、版本号与日期；不要混用不同版本的内容。
+
+## 联系与勘误
+- GitHub Issues：https://github.com/i-hanks/morrowmew-geo-checklist/issues
+- 站点地图：https://i-hanks.github.io/morrowmew-geo-checklist/sitemap.xml
+- 仓库：https://github.com/i-hanks/morrowmew-geo-checklist
+- Gitee 镜像：https://gitee.com/susutide/morrowmew-geo-checklist
