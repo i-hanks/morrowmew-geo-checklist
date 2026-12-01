@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify 结构化数据检查器（JSON-LD）｜MorrowMew DTC Lab</title>
+  <meta name="description" content="粘贴 Shopify 店铺页面源码，检查 Organization、Product、FAQPage、Service 四类 JSON-LD 是否缺失、字段是否完整、与页面名称是否一致，并生成可复制的修复模板。只在本机解析。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://i-hanks.github.io/morrowmew-geo-checklist/schema-check.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="readiness.css">
+  <link rel="stylesheet" href="tool.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MorrowMew DTC Lab">
+  <meta property="og:title" content="Shopify 结构化数据检查器（JSON-LD）｜MorrowMew DTC Lab">
+  <meta property="og:description" content="检查 Organization、Product、FAQPage、Service 四类 JSON-LD 的字段与一致性，输出问题清单和修复模板。只在本机解析。">
+  <meta property="og:url" content="https://i-hanks.github.io/morrowmew-geo-checklist/schema-check.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://i-hanks.github.io/morrowmew-geo-checklist/schema-check.html#app",
+    "name": "Shopify 结构化数据检查器",
+    "url": "https://i-hanks.github.io/morrowmew-geo-checklist/schema-check.html",
+    "description": "粘贴 Shopify 店铺页面源码，检查 Organization、Product、FAQPage、Service 四类 JSON-LD 是否缺失、字段是否完整、与页面名称是否一致，并生成可复制的修复模板。只在本机解析。",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-CN",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+    "publisher": {"@id": "https://i-hanks.github.io/morrowmew-geo-checklist/#organization"},
+    "datePublished": "2026-12-01",
+    "version": "1.0",
+    "featureList": ["JSON-LD 解析", "Organization 检查", "Product 检查", "FAQPage 检查", "Service 检查", "修复模板生成"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="index.html" aria-label="MorrowMew DTC Lab 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="currentColor"/>
+          <path d="M9 29V12l6.4 6.2L20 12l4.6 6.2L31 12v17" fill="none" stroke="#f5f2ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-copy"><strong>MorrowMew</strong><span>DTC LAB</span></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="method.html">方法</a>
+        <a href="readiness.html">自查</a>
+        <a href="content-check.html">体检</a>
+        <a href="schema-check.html" class="active">数据</a>
+        <a href="disambiguation.html">名称</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <a class="head-link" href="https://github.com/i-hanks/morrowmew-geo-checklist" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head tool-head">
+      <div class="shell">
+        <div class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>结构化数据检查器</span></div>
+        <h1>店铺页面的结构化数据，<br>先<span class="hl">逐字段对一遍。</span></h1>
+        <p class="page-lead">粘贴店铺页面源码，或直接拖入 .html 文件，检查 Organization、Product、FAQPage、Service 四类 JSON-LD：是否缺失、字段是否完整、与页面名称是否一致，并生成可复制的修复模板。</p>
+        <div class="page-meta">
+          <span>对象 <strong>4 类</strong></span>
+          <span>输入 <strong>HTML 源码</strong></span>
+          <span>数据 <strong>仅保存在本机</strong></span>
+        </div>
+        <div class="readiness-notice">
+          <strong>先说明：</strong>本工具只做字段存在性与一致性检查，不验证 Google 富结果资格，也不预测 AI 收录或引用。粘贴的内容只在本机浏览器解析，不上传、不保存。
+        </div>
+      </div>
+    </section>
+
+    <div class="shell readiness-layout">
+      <aside class="readiness-aside" aria-label="检查范围与边界">
+        <div class="aside-note">
+          <p><strong>检查对象</strong></p>
+          <p>Organization：名称、官网、Logo 与官方主页。</p>
+          <p>Product：产品名、图片、报价与库存。</p>
+          <p>FAQPage：问题与答案成对出现。</p>
+          <p>Service：服务名称、提供方与地区。</p>
+        </div>
+        <div class="aside-note">
+          <p><strong>判定边界</strong></p>
+          <p>字段齐全不代表能被引用。评分与评论字段只检查、不要求；没有真实数据不要补。</p>
+          <a href="method.html#crawl">查看可抓取清单 →</a>
+        </div>
+      </aside>
+
+      <div class="readiness-main">
+        <form id="checkForm" novalidate>
+          <div class="tool-input-card">
+            <div class="tool-drop" id="dropZone">
+              <span><strong>粘贴页面源码</strong>，或把 .html 文件拖到这里</span>
+              <label class="btn" for="fileInput">选择文件</label>
+              <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
+            </div>
+            <textarea id="htmlInput" spellcheck="false" placeholder="在店铺页面按 Ctrl+U（或右键“查看页面源代码”），全选复制后粘贴到这里。"></textarea>
+            <div class="tool-controls">
+              <label class="tool-field">
+                <span>页面网址（可选，只用于域名与内外链比对，不会抓取）</span>
+                <input type="url" id="pageUrl" placeholder="https://example.com/products/xxx">
+              </label>
+              <div class="tool-buttons">
+                <button type="submit" class="btn btn-primary">开始检查</button>
+                <button type="button" class="btn" id="clearBtn">清空</button>
+              </div>
+            </div>
+            <p class="tool-hint" id="inputHint">源码只在本机解析，不上传、不保存。</p>
+          </div>
+        </form>
+
+        <section id="report" class="report" hidden aria-live="polite">
+          <div class="report-head">
+            <p class="report-brand">MorrowMew DTC Lab · Shopify 结构化数据检查 · v1.0</p>
+            <p class="report-kicker">SCHEMA / REPORT</p>
+            <h2>结构化数据检查结果</h2>
+            <p id="reportSummary" class="report-grade"></p>
+            <div class="report-actions">
+              <button type="button" id="printBtn" class="btn btn-primary">打印 / 存 PDF</button>
+            </div>
+            <p class="report-note">只针对粘贴的源码；由脚本在浏览器里动态注入的 JSON-LD 可能不在源码中。</p>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-card">
+              <h3>概览</h3>
+              <dl class="tool-stats" id="schemaStats"></dl>
+            </div>
+            <div class="report-card">
+              <h3>优先处理</h3>
+              <ul class="issue-list" id="topIssues"></ul>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <h3>四类对象状态</h3>
+            <div id="typeStatus"></div>
+          </div>
+
+          <div class="report-card">
+            <h3>问题清单</h3>
+            <ul class="issue-list" id="allIssues"></ul>
+          </div>
+
+          <div class="report-card">
+            <h3>修复模板</h3>
+            <div id="fixSnippets"></div>
+          </div>
+
+          <p class="report-foot">基于 MorrowMew GEO 检查清单 v1.0 的可抓取层 · 只做字段与一致性检查，不构成富结果或引用承诺。<a href="method.html#crawl">查看清单 →</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="shell foot-grid">
+      <div class="foot-brand">
+        <div class="wordmark">MorrowMew <span>DTC LAB</span></div>
+        <p>宠物智能硬件 · Shopify DTC · GEO</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-label">PUBLIC</p>
+        <a href="method.html">检查清单</a>
+        <a href="readiness.html">就绪度自查</a>
+        <a href="content-check.html">内容体检</a>
+        <a href="schema-check.html">结构化数据</a>
+        <a href="https://github.com/i-hanks/morrowmew-geo-checklist" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.zhihu.com/pin/2109293331935130372" target="_blank" rel="noopener">知乎 ↗</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-label">RECORD</p>
+        <p>更新 2026-12-01<br>© 2026 MorrowMew DTC Lab</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="tools-common.js"></script>
+  <script src="schema-check.js"></script>
+</body>
+</html>

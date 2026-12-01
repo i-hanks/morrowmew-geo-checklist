@@ -19,6 +19,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://i-hanks.github.io/morrowmew-geo-checklist/content-check.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://i-hanks.github.io/morrowmew-geo-checklist/schema-check.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://i-hanks.github.io/morrowmew-geo-checklist/disambiguation.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
